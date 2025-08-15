@@ -100,8 +100,8 @@ class ArxivMCPServer {
                   },
                   outputDir: {
                     type: 'string',
-                    description: '输出目录 (默认: ./downloads)',
-                    default: './downloads',
+                    description: '输出目录 (默认: ./papers)',
+                    default: './papers',
                   },
                   filename: {
                     type: 'string',
@@ -140,7 +140,7 @@ class ArxivMCPServer {
                 outputDir: {
                   type: 'string',
                   description: '输出目录',
-                  default: './downloads',
+                  default: './papers',
                 },
                 overwrite: {
                   type: 'boolean',
@@ -160,7 +160,7 @@ class ArxivMCPServer {
                 outputDir: {
                   type: 'string',
                   description: '下载目录',
-                  default: './downloads',
+                  default: './papers',
                 },
               },
             },

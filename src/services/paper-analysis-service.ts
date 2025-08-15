@@ -1,4 +1,5 @@
 import * as fs from 'fs-extra';
+import { promises as fsPromises } from 'fs';
 import * as path from 'path';
 
 export interface AnalysisOptions {
@@ -29,7 +30,7 @@ export class PaperAnalysisService {
     const filePath = path.join(outputDir, filename);
 
     const content = this.formatSummary(paperId, title, summary, options.language);
-    await fs.writeFile(filePath, content, 'utf-8');
+    await fsPromises.writeFile(filePath, content, 'utf-8');
 
     return filePath;
   }
@@ -46,7 +47,7 @@ export class PaperAnalysisService {
     const filePath = path.join(outputDir, filename);
 
     const content = this.formatDetailedAnalysis(paperId, title, analysis, options.language);
-    await fs.writeFile(filePath, content, 'utf-8');
+    await fsPromises.writeFile(filePath, content, 'utf-8');
 
     return filePath;
   }
@@ -64,7 +65,7 @@ export class PaperAnalysisService {
     const filePath = path.join(outputDir, filename);
 
     const content = this.formatCustomAnalysis(paperId, title, analysis, analysisType, options.language);
-    await fs.writeFile(filePath, content, 'utf-8');
+    await fsPromises.writeFile(filePath, content, 'utf-8');
 
     return filePath;
   }
@@ -190,7 +191,7 @@ ${analysis}
         return [];
       }
 
-      const files = await fs.readdir(dir);
+      const files = await fsPromises.readdir(dir);
       return files.filter(file => file.endsWith('.md') && file.includes('_summary.md') || file.includes('_analysis.md'));
     } catch (error) {
       console.error('Error listing analysis files:', error);
@@ -209,7 +210,7 @@ ${analysis}
         return false;
       }
 
-      const files = await fs.readdir(dir);
+      const files = await fsPromises.readdir(dir);
       const targetFiles = files.filter(file => file.startsWith(paperId + '_'));
       
       if (targetFiles.length === 0) {

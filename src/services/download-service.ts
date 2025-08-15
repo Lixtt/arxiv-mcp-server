@@ -1,5 +1,7 @@
 import axios from 'axios';
 import * as fs from 'fs-extra';
+import { createWriteStream } from 'fs';
+import { promises as fsPromises } from 'fs';
 import * as path from 'path';
 
 export interface DownloadOptions {
@@ -11,7 +13,7 @@ export interface DownloadOptions {
 }
 
 export class DownloadService {
-  private defaultOutputDir = './downloads';
+  private defaultOutputDir = './papers';
 
   /**
    * 下载论文PDF
@@ -67,7 +69,7 @@ export class DownloadService {
       }
 
       // 写入文件
-      const writer = fs.createWriteStream(filePath);
+      const writer = createWriteStream(filePath);
       response.data.pipe(writer);
 
       return new Promise((resolve, reject) => {
@@ -126,7 +128,7 @@ export class DownloadService {
         return [];
       }
 
-      const files = await fs.readdir(dir);
+      const files = await fsPromises.readdir(dir);
       return files.filter(file => file.endsWith('.pdf'));
     } catch (error) {
       console.error('Error listing downloaded papers:', error);
@@ -159,7 +161,7 @@ export class DownloadService {
    */
   async getFileSize(filePath: string): Promise<number> {
     try {
-      const stats = await fs.stat(filePath);
+      const stats = await fsPromises.stat(filePath);
       return stats.size;
     } catch (error) {
       console.error('Error getting file size:', error);
