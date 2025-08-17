@@ -68,3 +68,8 @@ jspm_packages/
 
 # dotenv environment variables file
 .env
+
+*__pycache__*
+logs/
+
+papers/

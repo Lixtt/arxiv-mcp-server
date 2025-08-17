@@ -1,11 +1,9 @@
 {
-    "mcpServers": {
-        "arxiv": {
-            "command": "node",
-            "args": [
-                "/path/to/your/arxiv-mcp/dist/index.js"
-            ],
-            "env": {}
-        }
+  "mcpServers": {
+    "arxiv": {
+      "command": "arxiv-mcp-server",
+      "args": [],
+      "env": {}
     }
+  }
 }

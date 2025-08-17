@@ -1,4 +1,4 @@
-# arXiv MCP Server
+# arXiv MCP Server (Python版本)
 
 一个功能强大的arXiv论文管理MCP (Model Context Protocol) 服务器，支持搜索、下载、分析和管理arXiv论文。专为AI助手设计，让大模型能够高效地与arXiv平台交互。
 
@@ -15,39 +15,93 @@
 
 ## 📦 安装
 
+### 方法1: 从源码安装
+
 ```bash
 # 克隆项目
 git clone <repository-url>
-cd arxiv-mcp
+cd arxiv-mcp-server
+
+# 创建虚拟环境（推荐）
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# 或
+venv\Scripts\activate  # Windows
 
 # 安装依赖
-npm install
+pip install -r requirements.txt
 
-# 构建项目
-npm run build
+# 安装开发模式
+pip install -e .
+```
+
+### 方法2: 使用pip安装
+
+```bash
+pip install arxiv-mcp-server
 ```
 
 ## 🎯 快速开始
 
-### 1. 运行test-server
+### 1. 运行测试服务器
 ```bash
-node test-server.js
+python test_server.py
 ```
 
-### 2. 在Claude Desktop中配置
+### 2. 直接运行服务器
+```bash
+python -m arxiv_mcp_server.main
+```
+
+### 3. 使用命令行工具运行
+```bash
+arxiv-mcp-server
+```
+
+### 4. 使用uvx运行（推荐用于开发）
+```bash
+# 首次运行时会自动安装依赖
+uvx arxiv-mcp-server
+```
+
+### 5. 在Claude Desktop中配置
 ```json
 {
   "mcpServers": {
     "arxiv": {
-      "command": "node",
-      "args": ["/path/to/your/arxiv-mcp/dist/index.js"],
+      "command": "arxiv-mcp-server",
+      "args": [],
+      "env": {}
+    }
+  }
+}
+```
+或者使用模块方式：
+```json
+{
+  "mcpServers": {
+    "arxiv": {
+      "command": "python",
+      "args": ["-m", "arxiv_mcp_server.main"],
+      "env": {}
+    }
+  }
+}
+```
+或者使用uvx方式：
+```json
+{
+  "mcpServers": {
+    "arxiv": {
+      "command": "uvx",
+      "args": ["arxiv-mcp-server"],
       "env": {}
     }
   }
 }
 ```
 
-### 3. 开始使用
+### 5. 开始使用
 ```
 用户: "帮我搜索关于transformer的最新论文"
 助手: [调用search_papers工具]
@@ -388,11 +442,11 @@ node test-server.js
 
 ### 调试方法
 ```bash
-# 查看服务器日志
-npm run dev
+# 运行测试服务器
+python test_server.py
 
-# 测试特定功能
-node test-server.js
+# 查看详细日志
+python -m arxiv_mcp_server.main
 ```
 
 ## 🎉 新功能亮点
@@ -416,14 +470,23 @@ node test-server.js
 ## 🛠️ 开发
 
 ```bash
-# 开发模式
-npm run dev
+# 安装开发依赖
+pip install -e .
 
-# 构建
-npm run build
+# 运行测试
+python test_server.py
 
-# 测试
-npm test
+# 构建包
+python -m build
+
+# 运行服务器（方式1：命令行工具）
+arxiv-mcp-server
+
+# 运行服务器（方式2：模块方式）
+python -m arxiv_mcp_server.main
+
+# 运行服务器（方式3：使用uvx，推荐用于开发）
+uvx arxiv-mcp-server
 ```
 
 ## 📄 许可证
